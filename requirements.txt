@@ -1,0 +1,5 @@
+# torch with CUDA must already be installed: https://pytorch.org/get-started/locally/
+transformers>=5.27
+accelerate
+pillow
+tqdm

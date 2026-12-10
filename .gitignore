@@ -1,0 +1,17 @@
+# Dataset: images and generated captions stay local (folder kept via .gitkeep)
+images/*
+!images/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
