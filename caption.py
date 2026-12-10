@@ -52,6 +52,8 @@ PROMPTS = {
     "detailed": (
         "Write a detailed caption for this image as one paragraph of plain prose, about 60 to 120 words. "
         "Start with the main subject: what or who it is, appearance, clothing, pose, action and expression. "
+        "For every person shown, always state their apparent race or ethnicity and their hair color "
+        "(plus hair length and style), e.g. 'a young Black woman with long curly auburn hair'. "
         "Then describe the setting and background, lighting, dominant colors, camera angle and framing, "
         "and the medium or art style (photo, digital illustration, 3D render, oil painting, etc.). "
         "Transcribe any clearly legible text in quotes. "
@@ -61,12 +63,15 @@ PROMPTS = {
     ),
     "short": (
         "Write a single concise sentence, under 30 words, captioning this image: the main subject, "
-        "what it is doing, and the setting. Begin directly with the subject, not with 'This image' "
+        "what it is doing, and the setting. If there is a person, include their apparent race or ethnicity "
+        "and hair color, e.g. 'an East Asian man with short black hair'. Begin directly with the subject, not with 'This image' "
         "or 'A picture of'. Plain text only."
     ),
     "tags": (
         "List comma-separated tags describing this image, in the style of training-dataset tags: subject, "
         "count, appearance, clothing, pose, expression, objects, setting, lighting, composition, art style. "
+        "For each person, always include a tag for apparent race or ethnicity and a hair color tag "
+        "(e.g. 'white woman', 'blonde hair', 'long hair'). "
         "Lowercase, most important first, 15 to 40 tags, no duplicates, no explanations. "
         "Output only the tags, on one line."
     ),
