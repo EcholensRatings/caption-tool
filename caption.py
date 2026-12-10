@@ -29,6 +29,9 @@ MODEL_ID = "Qwen/Qwen3.5-4B"
 DTYPE = torch.bfloat16
 BATCH_SIZE = 4  # lower if you run out of VRAM; failed batches are retried one image at a time
 MAX_PIXELS = 1024 * 1024  # larger images are downscaled to this (~1k visual tokens per image)
+# Hugging Face hub kernels (fla) for Qwen3.5's linear attention need Triton, which isn't installed by
+# default on Windows. False = use transformers' built-in PyTorch path (slower, but no extra deps).
+USE_HUB_KERNELS = False
 
 STYLE = "detailed"  # key of PROMPTS below: "detailed", "short" or "tags"
 TRIGGER_WORD = ""  # e.g. "ohwx" -> every caption becomes "ohwx, <caption>"
@@ -139,7 +142,7 @@ def load_model():
     processor = AutoProcessor.from_pretrained(MODEL_ID)
     processor.tokenizer.padding_side = "left"  # decoder-only batched generation needs left padding
     model = AutoModelForImageTextToText.from_pretrained(
-        MODEL_ID, dtype=DTYPE, device_map="cuda", attn_implementation="sdpa"
+        MODEL_ID, dtype=DTYPE, device_map="cuda", attn_implementation="sdpa", use_kernels=USE_HUB_KERNELS
     )
     model.eval()
     return model, processor
